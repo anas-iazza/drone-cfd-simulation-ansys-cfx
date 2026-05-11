@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Drone CFD Simulation using ANSYS CFX — professional aeronautical simulation project by Anas Iazza." />
+
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+
+  <title>Drone CFD Simulation | ANSYS CFX</title>
+</head>
+<body>
+  <header class="header" id="header">
+    <nav class="nav container">
+      <a href="#home" class="nav__logo" aria-label="Project home">
+        <span class="nav__logo-circle">A</span>
+        <span class="nav__logo-name">Anas Iazza.</span>
+      </a>
+
+      <div class="nav__menu" id="nav-menu">
+        <span class="nav__title">Menu</span>
+        <h3 class="nav__name">CFD Project</h3>
+
+        <ul class="nav__list">
+          <li class="nav__item"><a href="#home" class="nav__link active-link" data-fr="Accueil" data-en="Home">Accueil</a></li>
+          <li class="nav__item"><a href="#overview" class="nav__link" data-fr="Vue d’ensemble" data-en="Overview">Vue d’ensemble</a></li>
+          <li class="nav__item"><a href="#results" class="nav__link" data-fr="Résultats" data-en="Results">Résultats</a></li>
+          <li class="nav__item"><a href="#workflow" class="nav__link" data-fr="Méthode" data-en="Workflow">Méthode</a></li>
+          <li class="nav__item"><a href="#repository" class="nav__link" data-fr="GitHub" data-en="GitHub">GitHub</a></li>
+          <li class="nav__item"><a href="#contact" class="nav__link nav__link-button" data-fr="Contact" data-en="Contact">Contact</a></li>
+        </ul>
+
+        <div class="nav__close" id="nav-close" aria-label="Fermer le menu">
+          <i class="ri-close-line"></i>
+        </div>
+      </div>
+
+      <div class="nav__buttons">
+        <i class="ri-moon-line change-theme" id="theme-button" aria-label="Changer le thème"></i>
+        <div class="language-switcher" aria-label="Changer la langue">
+          <button type="button" class="language-switcher__btn is-active" data-lang="fr">FR</button>
+          <button type="button" class="language-switcher__btn" data-lang="en">EN</button>
+        </div>
+        <div class="nav__toggle" id="nav-toggle" aria-label="Ouvrir le menu">
+          <i class="ri-menu-4-line"></i>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="main">
+    <section class="home section" id="home">
+      <div class="home__container container grid">
+        <div class="home__content">
+          <span class="home__eyebrow"><span class="home__eyebrow-dot"></span><span data-fr="PROJET CFD AÉRONAUTIQUE" data-en="AERONAUTICAL CFD PROJECT">PROJET CFD AÉRONAUTIQUE</span></span>
+          <h1 class="home__name">Drone CFD Simulation <span>ANSYS CFX</span></h1>
+          <p class="home__description" data-fr="Simulation numérique de l’écoulement autour d’un drone quadrirotor à 5000 rpm, avec visualisation des contours, champs de vitesses, structures de vortex et streamlines pour une présentation GitHub/portfolio professionnelle." data-en="Numerical flow simulation around a quadcopter drone at 5000 rpm, including contours, velocity fields, vortex structures and streamlines for a professional GitHub/portfolio presentation.">Simulation numérique de l’écoulement autour d’un drone quadrirotor à 5000 rpm, avec visualisation des contours, champs de vitesses, structures de vortex et streamlines pour une présentation GitHub/portfolio professionnelle.</p>
+
+          <div class="home__buttons">
+            <a href="#results" class="button"><i class="ri-bar-chart-grouped-line"></i><span data-fr="Voir les résultats" data-en="View results">Voir les résultats</span></a>
+            <a href="../docs/PROJECT_DESCRIPTION.md" class="button button--ghost" target="_blank"><i class="ri-file-text-line"></i><span data-fr="Description technique" data-en="Technical description">Description technique</span></a>
+          </div>
+
+          <div class="home__metrics" aria-label="Project metrics">
+            <div><strong>5000</strong><span>rpm</span></div>
+            <div><strong>11</strong><span data-fr="visuels CFD" data-en="CFD visuals">visuels CFD</span></div>
+            <div><strong>CFX</strong><span>ANSYS</span></div>
+          </div>
+        </div>
+
+        <div class="home__visual">
+          <div class="home__image-card">
+            <div class="home__image-bg"></div>
+            <img src="assets/images/10_streamlines_drone_perspective.jpg" alt="ANSYS CFX drone streamline visualization" class="home__img" />
+            <span class="home__frame-accent"></span>
+            <span class="home__corner-square"></span>
+            <div class="home__plane-badge" aria-hidden="true">
+              <div class="home__plane-ring"></div>
+              <div class="home__plane-center"><i class="ri-rocket-2-fill"></i></div>
+            </div>
+            <div class="home__floating-card">
+              <i class="ri-windy-line"></i>
+              <div>
+                <b data-fr="Post-traitement CFD" data-en="CFD post-processing">Post-traitement CFD</b>
+                <small>Contours • Vectors • Streamlines</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about section" id="overview">
+      <div class="about__container container grid">
+        <div class="about__visual">
+          <div class="about__bg-panel"></div>
+          <img src="assets/images/02_surface_contour_isometric.jpg" alt="Drone surface contour result" class="about__img" />
+          <div class="about__accent-square"></div>
+          <div class="about__plane-card"><i class="ri-plane-line"></i></div>
+          <div class="about__dots"></div>
+        </div>
+
+        <div class="about__info">
+          <div class="section__heading">
+            <span class="section__eyebrow"><span></span>// CFD CASE STUDY</span>
+            <h2 class="section__title-1"><span data-fr="Vue d’ensemble." data-en="Overview.">Vue d’ensemble.</span></h2>
+          </div>
+          <p class="about__lead" data-fr="Ce projet met en valeur une étude CFD réalisée avec ANSYS CFX pour analyser le comportement de l’écoulement autour d’un drone à quatre rotors." data-en="This project highlights a CFD study performed with ANSYS CFX to analyze the flow behavior around a four-rotor drone.">Ce projet met en valeur une étude CFD réalisée avec ANSYS CFX pour analyser le comportement de l’écoulement autour d’un drone à quatre rotors.</p>
+
+          <div class="about__highlights">
+            <div class="about__highlight"><div class="about__icon"><i class="ri-water-flash-line"></i></div><span data-fr="Analyse du sillage rotor et de l’écoulement induit par les hélices." data-en="Rotor wake and propeller-induced flow analysis.">Analyse du sillage rotor et de l’écoulement induit par les hélices.</span></div>
+            <div class="about__highlight"><div class="about__icon"><i class="ri-focus-3-line"></i></div><span data-fr="Visualisation claire des vecteurs de vitesse, contours et structures tourbillonnaires." data-en="Clear visualization of velocity vectors, contours and vortex structures.">Visualisation claire des vecteurs de vitesse, contours et structures tourbillonnaires.</span></div>
+            <div class="about__highlight"><div class="about__icon"><i class="ri-github-line"></i></div><span data-fr="Repository organisé pour GitHub, GitHub Pages et présentation LinkedIn." data-en="Repository organized for GitHub, GitHub Pages and LinkedIn presentation.">Repository organisé pour GitHub, GitHub Pages et présentation LinkedIn.</span></div>
+          </div>
+
+          <p class="about__closing" data-fr="L’objectif n’est pas seulement de stocker les fichiers ANSYS, mais de transformer la simulation en projet lisible, professionnel et facilement présentable à un recruteur." data-en="The goal is not only to store ANSYS files, but to transform the simulation into a clear, professional and recruiter-ready project.">L’objectif n’est pas seulement de stocker les fichiers ANSYS, mais de transformer la simulation en projet lisible, professionnel et facilement présentable à un recruteur.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="services section">
+      <div class="services__intro container">
+        <div class="services__eyebrow-wrap"><span class="services__eyebrow">CFD</span></div>
+        <h2 class="services__main-title"><span data-fr="AXES D’ANALYSE" data-en="ANALYSIS AXES">AXES D’ANALYSE</span><span>.</span></h2>
+        <p class="services__summary" data-fr="Une lecture technique structurée autour de la physique du vol, de la visualisation numérique et de la publication professionnelle." data-en="A technical reading structured around flight physics, numerical visualization and professional publication.">Une lecture technique structurée autour de la physique du vol, de la visualisation numérique et de la publication professionnelle.</p>
+      </div>
+
+      <div class="services__container container grid">
+        <article class="services__card"><div class="services__panel"><div class="services__icon-hex"><i class="ri-windy-line"></i></div><h3 data-fr="Écoulement induit" data-en="Induced flow">Écoulement induit</h3><span class="services__line"></span><p data-fr="Étude du downwash, des zones accélérées et des interactions entre rotors." data-en="Study of downwash, accelerated regions and rotor interactions.">Étude du downwash, des zones accélérées et des interactions entre rotors.</p></div></article>
+        <article class="services__card"><div class="services__panel"><div class="services__icon-hex"><i class="ri-bubble-chart-line"></i></div><h3 data-fr="Vortex & sillage" data-en="Vortices & wake">Vortex & sillage</h3><span class="services__line"></span><p data-fr="Observation des structures tourbillonnaires et de l’évolution du sillage autour du drone." data-en="Observation of vortex structures and wake development around the drone.">Observation des structures tourbillonnaires et de l’évolution du sillage autour du drone.</p></div></article>
+        <article class="services__card"><div class="services__panel"><div class="services__icon-hex"><i class="ri-layout-4-line"></i></div><h3 data-fr="Publication projet" data-en="Project publishing">Publication projet</h3><span class="services__line"></span><p data-fr="Mise en forme GitHub avec documentation, galerie et fichiers de simulation organisés." data-en="GitHub packaging with documentation, gallery and organized simulation files.">Mise en forme GitHub avec documentation, galerie et fichiers de simulation organisés.</p></div></article>
+      </div>
+    </section>
+
+    <section class="projects section" id="results">
+      <div class="projects__header container">
+        <h2 class="section__title-1 projects__heading"><span data-fr="Résultats CFD." data-en="CFD Results.">Résultats CFD.</span></h2>
+        <p class="projects__intro" data-fr="Galerie des captures extraites du post-traitement ANSYS CFX : contours, champs vectoriels, streamlines et structures de vortex." data-en="Gallery of snapshots extracted from ANSYS CFX post-processing: contours, vector fields, streamlines and vortex structures.">Galerie des captures extraites du post-traitement ANSYS CFX : contours, champs vectoriels, streamlines et structures de vortex.</p>
+
+        <div class="result-tabs" aria-label="Filtrer les résultats CFD">
+          <button class="result-tab is-active" data-filter="all"><span data-fr="Tous" data-en="All">Tous</span></button>
+          <button class="result-tab" data-filter="contour">Contours</button>
+          <button class="result-tab" data-filter="vectors">Vectors</button>
+          <button class="result-tab" data-filter="streamlines">Streamlines</button>
+        </div>
+      </div>
+
+      <div class="gallery container">
+        <article class="shot" data-category="contour"><img src="assets/images/01_pressure_contour_top_view.jpg" alt="Top-view pressure or velocity contour"><div><span>01</span><h3>Pressure / Velocity Contour</h3><p>Top-view contour field around the four-rotor configuration.</p></div></article>
+        <article class="shot" data-category="contour"><img src="assets/images/02_surface_contour_isometric.jpg" alt="Drone geometry with surface contours"><div><span>02</span><h3>Surface Contour</h3><p>Isometric view of the drone geometry with colored surface mapping.</p></div></article>
+        <article class="shot" data-category="contour"><img src="assets/images/03_pressure_field_top_view.jpg" alt="Pressure field around drone"><div><span>03</span><h3>Rotor Field Map</h3><p>Global flow-field distribution generated by the rotor system.</p></div></article>
+        <article class="shot" data-category="vectors"><img src="assets/images/04_flow_vectors_top_view.jpg" alt="Top view velocity vectors"><div><span>04</span><h3>Velocity Vectors</h3><p>Top-view velocity vectors and wake distribution around the drone.</p></div></article>
+        <article class="shot" data-category="vectors"><img src="assets/images/05_wake_vectors_perspective.jpg" alt="Perspective rotor wake vectors"><div><span>05</span><h3>Wake Vectors</h3><p>Perspective visualization of rotor-induced wake vectors.</p></div></article>
+        <article class="shot" data-category="vectors"><img src="assets/images/06_far_field_side_vectors.jpg" alt="Far-field side vectors"><div><span>06</span><h3>Far-Field Vectors</h3><p>Side-view vectors showing flow development in the domain.</p></div></article>
+        <article class="shot" data-category="contour"><img src="assets/images/07_vortex_structure_isometric.jpg" alt="Vortex structure visualization"><div><span>07</span><h3>Vortex Structure</h3><p>Isometric wake and vortex visualization around body and propellers.</p></div></article>
+        <article class="shot" data-category="contour"><img src="assets/images/08_vorticity_top_view.jpg" alt="Vorticity top view"><div><span>08</span><h3>Vorticity Top View</h3><p>Wake intensity and vorticity distribution from above.</p></div></article>
+        <article class="shot" data-category="streamlines"><img src="assets/images/09_streamlines_single_rotor_side.jpg" alt="Single rotor streamlines"><div><span>09</span><h3>Single Rotor Streamlines</h3><p>Side-view streamlines showing induced flow near one propeller.</p></div></article>
+        <article class="shot" data-category="streamlines"><img src="assets/images/10_streamlines_drone_perspective.jpg" alt="Drone streamlines perspective"><div><span>10</span><h3>Drone Streamlines</h3><p>Perspective streamlines showing downwash and wake development.</p></div></article>
+        <article class="shot" data-category="streamlines"><img src="assets/images/11_transient_streamline_path.jpg" alt="Transient streamline path"><div><span>11</span><h3>Transient Path</h3><p>Streamline path visualization across the computational domain.</p></div></article>
+      </div>
+    </section>
+
+    <section class="workflow section" id="workflow">
+      <div class="workflow__container container grid">
+        <div>
+          <span class="section__eyebrow"><span></span>// METHOD</span>
+          <h2 class="section__title-2"><span data-fr="Méthode de travail." data-en="Workflow.">Méthode de travail.</span></h2>
+          <p class="workflow__intro" data-fr="Une organisation claire pour montrer le raisonnement ingénieur : définition du cas, résolution numérique, post-traitement et publication." data-en="A clear organization to show the engineering reasoning: case definition, numerical solution, post-processing and publication.">Une organisation claire pour montrer le raisonnement ingénieur : définition du cas, résolution numérique, post-traitement et publication.</p>
+        </div>
+
+        <div class="timeline">
+          <div class="step"><b>01</b><div><strong data-fr="Préparation du cas CFD" data-en="CFD case setup">Préparation du cas CFD</strong><p data-fr="Organisation des fichiers de définition solver, conditions de calcul et données ANSYS CFX." data-en="Organization of solver definition files, computational conditions and ANSYS CFX data.">Organisation des fichiers de définition solver, conditions de calcul et données ANSYS CFX.</p></div></div>
+          <div class="step"><b>02</b><div><strong data-fr="Résolution numérique" data-en="Numerical solution">Résolution numérique</strong><p data-fr="Conservation des fichiers de sortie, logs solver et résultats utiles pour validation." data-en="Preservation of output files, solver logs and useful result data for validation.">Conservation des fichiers de sortie, logs solver et résultats utiles pour validation.</p></div></div>
+          <div class="step"><b>03</b><div><strong data-fr="Post-traitement" data-en="Post-processing">Post-traitement</strong><p data-fr="Export des images clés : contours, vecteurs, streamlines, vortex et champs d’écoulement." data-en="Export of key images: contours, vectors, streamlines, vortices and flow fields.">Export des images clés : contours, vecteurs, streamlines, vortex et champs d’écoulement.</p></div></div>
+          <div class="step"><b>04</b><div><strong data-fr="Publication GitHub" data-en="GitHub publication">Publication GitHub</strong><p data-fr="Création d’une version légère pour GitHub et conservation des gros fichiers via Git LFS/Release." data-en="Creation of a lightweight GitHub version and preservation of large files via Git LFS/Release.">Création d’une version légère pour GitHub et conservation des gros fichiers via Git LFS/Release.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="repository section" id="repository">
+      <div class="repository__container container grid">
+        <div class="repo-card">
+          <div class="repo-card__top"><span></span><span></span><span></span></div>
+<pre><code>drone-cfd-simulation-ansys-cfx/
+├── site/
+│   ├── index.html
+│   └── assets/
+│       ├── css/styles.css
+│       ├── js/main.js
+│       └── images/
+├── docs/
+│   ├── PROJECT_DESCRIPTION.md
+│   └── GITHUB_DEPLOYMENT_GUIDE.md
+├── simulation-data/
+│   ├── input/
+│   └── results/
+└── README.md</code></pre>
+        </div>
+
+        <div class="repository__info">
+          <span class="section__eyebrow"><span></span>// GITHUB READY</span>
+          <h2 class="section__title-1"><span data-fr="Structure propre." data-en="Clean structure.">Structure propre.</span></h2>
+          <p data-fr="Le dépôt est préparé pour être lisible sur GitHub : fichiers ANSYS classés, documentation séparée, site statique dans /site et avertissement pour les fichiers lourds." data-en="The repository is prepared to be readable on GitHub: organized ANSYS files, separate documentation, static site in /site and warning for large files.">Le dépôt est préparé pour être lisible sur GitHub : fichiers ANSYS classés, documentation séparée, site statique dans /site et avertissement pour les fichiers lourds.</p>
+
+          <div class="repository__warning">
+            <i class="ri-error-warning-line"></i>
+            <p data-fr="Les fichiers ANSYS lourds doivent rester dans une Release GitHub, Google Drive ou être suivis avec Git LFS." data-en="Large ANSYS files should remain in a GitHub Release, Google Drive or be tracked with Git LFS.">Les fichiers ANSYS lourds doivent rester dans une Release GitHub, Google Drive ou être suivis avec Git LFS.</p>
+          </div>
+
+          <div class="repository__buttons">
+            <a class="button" href="../README.md" target="_blank"><i class="ri-book-open-line"></i> README</a>
+            <a class="button button--ghost" href="../docs/GITHUB_DEPLOYMENT_GUIDE.md" target="_blank"><i class="ri-upload-cloud-line"></i> Deploy guide</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact section" id="contact">
+      <div class="contact__container container grid">
+        <div class="contact__data">
+          <h2 class="section__title-2"><span>Contact.</span></h2>
+          <p data-fr="Projet présenté par Anas Iazza dans une approche conception, simulation CFD et publication technique professionnelle." data-en="Project presented by Anas Iazza with a design, CFD simulation and professional technical publishing approach.">Projet présenté par Anas Iazza dans une approche conception, simulation CFD et publication technique professionnelle.</p>
+          <p>Email : <b>iazzaanas22@gmail.com</b><br>GitHub : <b>anas-iazza</b> • LinkedIn : <b>anas-iazza</b></p>
+        </div>
+
+        <div class="contact__panel">
+          <h3 data-fr="Prêt pour portfolio" data-en="Portfolio ready">Prêt pour portfolio</h3>
+          <p data-fr="Tu peux utiliser cette page comme démo directe du projet ANSYS dans ton portfolio ou dans la description GitHub." data-en="You can use this page as a direct ANSYS project demo in your portfolio or GitHub description.">Tu peux utiliser cette page comme démo directe du projet ANSYS dans ton portfolio ou dans la description GitHub.</p>
+          <div class="contact__social-links">
+            <a href="mailto:iazzaanas22@gmail.com" target="_blank" class="contact__social-link" aria-label="Email"><i class="ri-mail-line"></i></a>
+            <a href="https://github.com/anas-iazza" target="_blank" class="contact__social-link" aria-label="GitHub"><i class="ri-github-line"></i></a>
+            <a href="https://www.linkedin.com/in/anas-iazza/" target="_blank" class="contact__social-link" aria-label="LinkedIn"><i class="ri-linkedin-box-line"></i></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__container container">
+      <span>&#169; 2026 Anas Iazza. Drone CFD Simulation using ANSYS CFX.</span>
+      <a href="#home" class="footer__top"><i class="ri-arrow-up-line"></i></a>
+    </div>
+  </footer>
+
+  <div class="image-modal" id="image-modal" aria-hidden="true">
+    <button class="image-modal__close" id="modal-close" aria-label="Close image"><i class="ri-close-line"></i></button>
+    <img src="" alt="CFD result preview" id="modal-image" />
+  </div>
+
+  <a href="#home" class="scrollup" id="scroll-up"><i class="ri-arrow-up-s-line"></i></a>
+  <script src="https://unpkg.com/scrollreveal"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

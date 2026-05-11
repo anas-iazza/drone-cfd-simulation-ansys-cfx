@@ -1,0 +1,26 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Archives generated locally
+*.zip
+*.rar
+*.7z
+*.tar
+*.tar.gz
+
+# Temporary files
+*.tmp
+*.temp
+*.log
+*.lock
+
+# Python local preview cache
+__pycache__/
+*.pyc
+
+# ANSYS temporary/cache files
+*.err
+*.mres
+*.backup
+*_files/

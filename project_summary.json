@@ -1,0 +1,10 @@
+{
+  "project_title": "Drone CFD Simulation using ANSYS CFX",
+  "operating_condition": "5000 rpm",
+  "software": [
+    "ANSYS CFX",
+    "ANSYS Workbench / CFD-Post"
+  ],
+  "package_created_for": "GitHub repository and GitHub Pages portfolio presentation",
+  "notes": "Large ANSYS result files should be tracked with Git LFS or stored as release assets."
+}

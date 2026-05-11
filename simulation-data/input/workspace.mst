@@ -1,0 +1,323 @@
+MONITOR WORKSPACE: $MonitorWorkspaceName
+  ANSYS GST File = $ANSYSGSTFile
+  ANSYS Job Name = $ANSYSJobName
+  ANSYS NLH File = $ANSYSNLHFile
+  ANSYS Out File = $ANSYSOutFile
+  ANSYS RST File = $ANSYSRSTFile
+  Active Tab Page = 0
+  Generated Groups = Momentum and Mass,TurbKE and TurbFreq,Wall Scale
+  Layout Mode = Tabbed
+  Monitor Completed Run = $MonitorRunFile
+  Monitor Directory = $MonitorDirectory
+  Monitor Out File = $MonitorOutFile
+  Monitor Source = $MonitorSource
+  Plot Coefficient Loop Data = On
+  Plot Data By = Time Step
+  Splitter Sizes = 635, 634
+  Workbench Case = $WorkbenchCase
+  MONITOR DATABASE: CFX Solver
+    Database Primary = True
+    Database Type = CFX
+  END
+  PLOT MONITOR: Mass Flows
+    Default Derived Variables = 
+    Logarithmic Y = No
+    Monitor Group = Momentum and Mass
+    Rule Selected Variables = FLOW,BOUNDARY,Default Domain Modified Default,P-Mass-Default Domain Modified,Momentum and Mass;FLOW,BOUNDARY,Inlet,P-Mass-Default Domain Modified,Momentum and Mass;FLOW,BOUNDARY,Outlet,P-Mass-Default Domain Modified,Momentum and Mass;FLOW,BOUNDARY,Symmetry,P-Mass-Default Domain Modified,Momentum and Mass
+    User Added Derived Variables = 
+    User Added Variables = 
+    User Deleted Derived Variables = 
+    User Deleted Variables = 
+    Variable Rule = GROUP = Momentum and Mass ; CATEGORY = FLOW; SUBCATEGORY = BOUNDARY; EQN_TYPE = list:P-Mass/Corrected P-Mass
+    Visibility = Off
+    Window Label = Mass Flows
+    PLOT LINE: Plot Line 001
+      Display Plot Line = On
+      Display Plot Symbol = Off
+      Plot Line Colour = 1, 0, 0
+      Plot Line Derivation = None
+      Plot Line Pen Style = SolidLine
+      Plot Line Style = Lines
+      Plot Line Variable = FLOW,BOUNDARY,Default Domain Modified Default,P-Mass-Default Domain Modified,Momentum and Mass
+      Plot Line Width = 2
+      Visibility = On
+    END
+    PLOT LINE: Plot Line 002
+      Display Plot Line = On
+      Display Plot Symbol = Off
+      Plot Line Colour = 0, 1, 0
+      Plot Line Derivation = None
+      Plot Line Pen Style = SolidLine
+      Plot Line Style = Lines
+      Plot Line Variable = FLOW,BOUNDARY,Inlet,P-Mass-Default Domain Modified,Momentum and Mass
+      Plot Line Width = 2
+      Visibility = On
+    END
+    PLOT LINE: Plot Line 003
+      Display Plot Line = On
+      Display Plot Symbol = Off
+      Plot Line Colour = 0, 0, 1
+      Plot Line Derivation = None
+      Plot Line Pen Style = SolidLine
+      Plot Line Style = Lines
+      Plot Line Variable = FLOW,BOUNDARY,Outlet,P-Mass-Default Domain Modified,Momentum and Mass
+      Plot Line Width = 2
+      Visibility = On
+    END
+    PLOT LINE: Plot Line 004
+      Display Plot Line = On
+      Display Plot Symbol = Off
+      Plot Line Colour = 1, .75, 0
+      Plot Line Derivation = None
+      Plot Line Pen Style = SolidLine
+      Plot Line Style = Lines
+      Plot Line Variable = FLOW,BOUNDARY,Symmetry,P-Mass-Default Domain Modified,Momentum and Mass
+      Plot Line Width = 2
+      Visibility = On
+    END
+  END
+  RESIDUAL MONITOR: Momentum and Mass by Domain
+    Default Derived Variables = 
+    Logarithmic Y = Yes
+    Monitor Group = Momentum and Mass
+    Residual Mode = RMS
+    Rule Selected Variables = RESIDUAL,RMS,Default Domain Modified,P-Mass-Default Domain Modified,Momentum and Mass;RESIDUAL,RMS,Default Domain Modified,U-Mom-Default Domain Modified,Momentum and Mass;RESIDUAL,RMS,Default Domain Modified,V-Mom-Default Domain Modified,Momentum and Mass;RESIDUAL,RMS,Default Domain Modified,W-Mom-Default Domain Modified,Momentum and Mass
+    User Added Derived Variables = 
+    User Added Variables = 
+    User Deleted Derived Variables = 
+    User Deleted Variables = 
+    Variable Rule = GROUP = Momentum and Mass ; COMBINED = NO ; CATEGORY = RESIDUAL ; EQN_TYPE = list:P-Vol/P-Mass/U-Mom/V-Mom/W-Mom/Mass
+    Visibility = Off
+    Window Label = Momentum and Mass by Domain
+    PLOT LINE: Plot Line 001
+      Display Plot Line = On
+      Display Plot Symbol = Off
+      Plot Line Colour = 1, 0, 0
+      Plot Line Derivation = None
+      Plot Line Pen Style = SolidLine
+      Plot Line Style = Lines
+      Plot Line Variable = RESIDUAL,RMS,Default Domain Modified,P-Mass-Default Domain Modified,Momentum and Mass
+      Plot Line Width = 2
+      Visibility = On
+    END
+    PLOT LINE: Plot Line 002
+      Display Plot Line = On
+      Display Plot Symbol = Off
+      Plot Line Colour = 0, 1, 0
+      Plot Line Derivation = None
+      Plot Line Pen Style = SolidLine
+      Plot Line Style = Lines
+      Plot Line Variable = RESIDUAL,RMS,Default Domain Modified,U-Mom-Default Domain Modified,Momentum and Mass
+      Plot Line Width = 2
+      Visibility = On
+    END
+    PLOT LINE: Plot Line 003
+      Display Plot Line = On
+      Display Plot Symbol = Off
+      Plot Line Colour = 0, 0, 1
+      Plot Line Derivation = None
+      Plot Line Pen Style = SolidLine
+      Plot Line Style = Lines
+      Plot Line Variable = RESIDUAL,RMS,Default Domain Modified,V-Mom-Default Domain Modified,Momentum and Mass
+      Plot Line Width = 2
+      Visibility = On
+    END
+    PLOT LINE: Plot Line 004
+      Display Plot Line = On
+      Display Plot Symbol = Off
+      Plot Line Colour = 1, .75, 0
+      Plot Line Derivation = None
+      Plot Line Pen Style = SolidLine
+      Plot Line Style = Lines
+      Plot Line Variable = RESIDUAL,RMS,Default Domain Modified,W-Mom-Default Domain Modified,Momentum and Mass
+      Plot Line Width = 2
+      Visibility = On
+    END
+  END
+  RESIDUAL MONITOR: Momentum and Mass
+    Default Derived Variables = 
+    Logarithmic Y = Yes
+    Monitor Group = Momentum and Mass
+    Residual Mode = RMS
+    Rule Selected Variables = COMBINED,RESIDUAL,RMS,P-Mass,Momentum and Mass;COMBINED,RESIDUAL,RMS,U-Mom,Momentum and Mass;COMBINED,RESIDUAL,RMS,V-Mom,Momentum and Mass;COMBINED,RESIDUAL,RMS,W-Mom,Momentum and Mass
+    User Added Derived Variables = 
+    User Added Variables = 
+    User Deleted Derived Variables = 
+    User Deleted Variables = 
+    Variable Rule = GROUP = Momentum and Mass ; COMBINED = COMBINED ; CATEGORY = RESIDUAL ; EQN_TYPE = list:P-Vol/P-Mass/U-Mom/V-Mom/W-Mom/Mass
+    Visibility = On
+    Window Label = Momentum and Mass
+    PLOT LINE: Plot Line 001
+      Display Plot Line = On
+      Display Plot Symbol = Off
+      Plot Line Colour = 1, 0, 0
+      Plot Line Derivation = None
+      Plot Line Pen Style = SolidLine
+      Plot Line Style = Lines
+      Plot Line Variable = COMBINED,RESIDUAL,RMS,P-Mass,Momentum and Mass
+      Plot Line Width = 2
+      Visibility = On
+    END
+    PLOT LINE: Plot Line 002
+      Display Plot Line = On
+      Display Plot Symbol = Off
+      Plot Line Colour = 0, 1, 0
+      Plot Line Derivation = None
+      Plot Line Pen Style = SolidLine
+      Plot Line Style = Lines
+      Plot Line Variable = COMBINED,RESIDUAL,RMS,U-Mom,Momentum and Mass
+      Plot Line Width = 2
+      Visibility = On
+    END
+    PLOT LINE: Plot Line 003
+      Display Plot Line = On
+      Display Plot Symbol = Off
+      Plot Line Colour = 0, 0, 1
+      Plot Line Derivation = None
+      Plot Line Pen Style = SolidLine
+      Plot Line Style = Lines
+      Plot Line Variable = COMBINED,RESIDUAL,RMS,V-Mom,Momentum and Mass
+      Plot Line Width = 2
+      Visibility = On
+    END
+    PLOT LINE: Plot Line 004
+      Display Plot Line = On
+      Display Plot Symbol = Off
+      Plot Line Colour = 1, .75, 0
+      Plot Line Derivation = None
+      Plot Line Pen Style = SolidLine
+      Plot Line Style = Lines
+      Plot Line Variable = COMBINED,RESIDUAL,RMS,W-Mom,Momentum and Mass
+      Plot Line Width = 2
+      Visibility = On
+    END
+  END
+  RESIDUAL MONITOR: TurbKE and TurbFreq Quantities by Domain
+    Default Derived Variables = 
+    Logarithmic Y = Yes
+    Monitor Group = TurbKE and TurbFreq
+    Residual Mode = RMS
+    Rule Selected Variables = RESIDUAL,RMS,Default Domain Modified,K-TurbKE-Default Domain Modified,TurbKE and TurbFreq;RESIDUAL,RMS,Default Domain Modified,O-TurbFreq-Default Domain Modified,TurbKE and TurbFreq
+    User Added Derived Variables = 
+    User Added Variables = 
+    User Deleted Derived Variables = 
+    User Deleted Variables = 
+    Variable Rule = GROUP = TurbKE and TurbFreq ; COMBINED = NO; CATEGORY = RESIDUAL
+    Visibility = Off
+    Window Label = Turbulence (KO) by Domain
+    PLOT LINE: Plot Line 001
+      Display Plot Line = On
+      Display Plot Symbol = Off
+      Plot Line Colour = 1, 0, 0
+      Plot Line Derivation = None
+      Plot Line Pen Style = SolidLine
+      Plot Line Style = Lines
+      Plot Line Variable = RESIDUAL,RMS,Default Domain Modified,K-TurbKE-Default Domain Modified,TurbKE and TurbFreq
+      Plot Line Width = 2
+      Visibility = On
+    END
+    PLOT LINE: Plot Line 002
+      Display Plot Line = On
+      Display Plot Symbol = Off
+      Plot Line Colour = 0, 1, 0
+      Plot Line Derivation = None
+      Plot Line Pen Style = SolidLine
+      Plot Line Style = Lines
+      Plot Line Variable = RESIDUAL,RMS,Default Domain Modified,O-TurbFreq-Default Domain Modified,TurbKE and TurbFreq
+      Plot Line Width = 2
+      Visibility = On
+    END
+  END
+  RESIDUAL MONITOR: TurbKE and TurbFreq Quantities
+    Default Derived Variables = 
+    Logarithmic Y = Yes
+    Monitor Group = TurbKE and TurbFreq
+    Residual Mode = RMS
+    Rule Selected Variables = COMBINED,RESIDUAL,RMS,K-TurbKE,TurbKE and TurbFreq;COMBINED,RESIDUAL,RMS,O-TurbFreq,TurbKE and TurbFreq
+    User Added Derived Variables = 
+    User Added Variables = 
+    User Deleted Derived Variables = 
+    User Deleted Variables = 
+    Variable Rule = GROUP = TurbKE and TurbFreq ; COMBINED = COMBINED; CATEGORY = RESIDUAL
+    Visibility = On
+    Window Label = Turbulence (KO)
+    PLOT LINE: Plot Line 001
+      Display Plot Line = On
+      Display Plot Symbol = Off
+      Plot Line Colour = 1, 0, 0
+      Plot Line Derivation = None
+      Plot Line Pen Style = SolidLine
+      Plot Line Style = Lines
+      Plot Line Variable = COMBINED,RESIDUAL,RMS,K-TurbKE,TurbKE and TurbFreq
+      Plot Line Width = 2
+      Visibility = On
+    END
+    PLOT LINE: Plot Line 002
+      Display Plot Line = On
+      Display Plot Symbol = Off
+      Plot Line Colour = 0, 1, 0
+      Plot Line Derivation = None
+      Plot Line Pen Style = SolidLine
+      Plot Line Style = Lines
+      Plot Line Variable = COMBINED,RESIDUAL,RMS,O-TurbFreq,TurbKE and TurbFreq
+      Plot Line Width = 2
+      Visibility = On
+    END
+  END
+  RESIDUAL MONITOR: Wall Scale by Domain
+    Default Derived Variables = 
+    Logarithmic Y = Yes
+    Monitor Group = Wall Scale
+    Residual Mode = RMS
+    Rule Selected Variables = RESIDUAL,RMS,Default Domain Modified,Wallscale-Default Domain Modified,Wall Scale
+    User Added Derived Variables = 
+    User Added Variables = 
+    User Deleted Derived Variables = 
+    User Deleted Variables = 
+    Variable Rule = GROUP = list:Wall Scale/Boundary Scale ; COMBINED = NO ; CATEGORY = RESIDUAL ; EQN_TYPE = list:Wallscale/Boundary Scale
+    Visibility = Off
+    Window Label = Wall and Boundary Scale by Domain
+    PLOT LINE: Plot Line 001
+      Display Plot Line = On
+      Display Plot Symbol = Off
+      Plot Line Colour = 1, 0, 0
+      Plot Line Derivation = None
+      Plot Line Pen Style = SolidLine
+      Plot Line Style = Lines
+      Plot Line Variable = RESIDUAL,RMS,Default Domain Modified,Wallscale-Default Domain Modified,Wall Scale
+      Plot Line Width = 2
+      Visibility = On
+    END
+  END
+  RESIDUAL MONITOR: Wall Scale
+    Default Derived Variables = 
+    Logarithmic Y = Yes
+    Monitor Group = Wall Scale
+    Residual Mode = RMS
+    Rule Selected Variables = COMBINED,RESIDUAL,RMS,Wallscale,Wall Scale
+    User Added Derived Variables = 
+    User Added Variables = 
+    User Deleted Derived Variables = 
+    User Deleted Variables = 
+    Variable Rule = GROUP = list:Wall Scale/Boundary Scale ; COMBINED = COMBINED ; CATEGORY = RESIDUAL ; EQN_TYPE = list:Wallscale/Boundary Scale
+    Visibility = On
+    Window Label = Wall and Boundary Scale
+    PLOT LINE: Plot Line 001
+      Display Plot Line = On
+      Display Plot Symbol = Off
+      Plot Line Colour = 1, 0, 0
+      Plot Line Derivation = None
+      Plot Line Pen Style = SolidLine
+      Plot Line Style = Lines
+      Plot Line Variable = COMBINED,RESIDUAL,RMS,Wallscale,Wall Scale
+      Plot Line Width = 2
+      Visibility = On
+    END
+  END
+  TEXT MONITOR: Out File
+    Monitor Group = Out File
+    Text File Name = $MonitorOutFile
+    Visibility = On
+    Window Label = Out File
+  END
+END

@@ -1,0 +1,790 @@
+ This run of the CFX 2021 R2 Solver started at 22:33:23 on 23 Dec 2025
+ by user iazza on ANAS (intel_xeon64.sse2_winnt) using the command:
+ 
+  "C:\Program Files\ANSYS Inc\v212\CFX\bin\perllib\cfx5solve.pl"
+    -stdout-comms -batch -ccl -
+ 
+ 2021 R2
+ 
+  Point Releases and Patches installed:
+  ANSYS, Inc. Products 2021 R2
+  SpaceClaim 2021 R2
+  Discovery 2021 R2
+  ANSYS Sherlock 2021 R2
+  Autodyn 2021 R2
+  LS-DYNA 2021 R2
+  CFX (includes CFD-Post) 2021 R2
+  Chemkin 2021 R2
+  EnSight 2021 R2
+  FENSAP-ICE 2021 R2
+  Fluent (includes CFD-Post) 2021 R2
+  Polyflow (includes CFD-Post) 2021 R2
+  Forte (includes EnSight) 2021 R2
+  TurboGrid 2021 R2
+  ICEM CFD 2021 R2
+  Aqwa 2021 R2
+  Speos 2021 R2
+  Additive 2021 R2
+  Mechanical Products 2021 R2
+  Icepak (includes CFD-Post) 2021 R2
+  ACIS Geometry Interface 2021 R2
+  AutoCAD Geometry Interface 2021 R2
+  Catia, Version 4 Geometry Interface 2021 R2
+  Catia, Version 5 Geometry Interface 2021 R2
+  Catia, Version 6 Geometry Interface 2021 R2
+  Creo Elements/Direct Modeling Geometry Interface 2021 R2
+  Creo Parametric Geometry Interface 2021 R2
+  Inventor Geometry Interface 2021 R2
+  JTOpen Geometry Interface 2021 R2
+  NX Geometry Interface 2021 R2
+  Parasolid Geometry Interface  2021 R2
+  Solid Edge Geometry Interface 2021 R2
+  SOLIDWORKS Geometry Interface 2021 R2
+  ANSYS, Inc. License Manager 2021 R2
+ 
+ Setting up CFX Solver run ...
+ 
+ 
+ +--------------------------------------------------------------------+
+ |                                                                    |
+ |                    CFX Command Language Upgrade                    |
+ |                                                                    |
+ +--------------------------------------------------------------------+
+ 
+ Added /FLOW:Flow Analysis 1/SOLVER CONTROL/INTERRUPT CONTROL/Option =
+ Any Interrupt.
+ 
+ Added /FLOW:Flow Analysis 1/SOLVER CONTROL/INTERRUPT
+ CONTROL/CONVERGENCE CONDITIONS/Option = Default Conditions.
+ 
+ 
+ +--------------------------------------------------------------------+
+ |                                                                    |
+ |                    CFX Command Language for Run                    |
+ |                                                                    |
+ +--------------------------------------------------------------------+
+ 
+ LIBRARY:
+   CEL:
+     EXPRESSIONS:
+       dt = (1/42)[s]/30
+       totaltime = (3/42)[s]
+     END
+   END
+   MATERIAL: Air at 25 C
+     Material Description = Air at 25 C and 1 atm (dry)
+     Material Group = Air Data, Constant Property Gases
+     Option = Pure Substance
+     Thermodynamic State = Gas
+     PROPERTIES:
+       Option = General Material
+       EQUATION OF STATE:
+         Density = 1.185 [kg m^-3]
+         Molar Mass = 28.96 [kg kmol^-1]
+         Option = Value
+       END
+       SPECIFIC HEAT CAPACITY:
+         Option = Value
+         Specific Heat Capacity = 1.0044E+03 [J kg^-1 K^-1]
+         Specific Heat Type = Constant Pressure
+       END
+       REFERENCE STATE:
+         Option = Specified Point
+         Reference Pressure = 1 [atm]
+         Reference Specific Enthalpy = 0. [J/kg]
+         Reference Specific Entropy = 0. [J/kg/K]
+         Reference Temperature = 25 [C]
+       END
+       DYNAMIC VISCOSITY:
+         Dynamic Viscosity = 1.831E-05 [kg m^-1 s^-1]
+         Option = Value
+       END
+       THERMAL CONDUCTIVITY:
+         Option = Value
+         Thermal Conductivity = 2.61E-02 [W m^-1 K^-1]
+       END
+       ABSORPTION COEFFICIENT:
+         Absorption Coefficient = 0.01 [m^-1]
+         Option = Value
+       END
+       SCATTERING COEFFICIENT:
+         Option = Value
+         Scattering Coefficient = 0.0 [m^-1]
+       END
+       REFRACTIVE INDEX:
+         Option = Value
+         Refractive Index = 1.0 [m m^-1]
+       END
+       THERMAL EXPANSIVITY:
+         Option = Value
+         Thermal Expansivity = 0.003356 [K^-1]
+       END
+     END
+   END
+ END
+ FLOW: Flow Analysis 1
+   SOLUTION UNITS:
+     Angle Units = [rad]
+     Length Units = [m]
+     Mass Units = [kg]
+     Solid Angle Units = [sr]
+     Temperature Units = [K]
+     Time Units = [s]
+   END
+   ANALYSIS TYPE:
+     Option = Transient
+     EXTERNAL SOLVER COUPLING:
+       Option = None
+     END
+     INITIAL TIME:
+       Option = Automatic with Value
+       Time = 0 [s]
+     END
+     TIME DURATION:
+       Option = Total Time
+       Total Time = totaltime
+     END
+     TIME STEPS:
+       Option = Timesteps
+       Timesteps = dt
+     END
+   END
+   DOMAIN: Default Domain Modified
+     Coord Frame = Coord 0
+     Domain Type = Fluid
+     Location = CREATED_MATERIAL_9
+     BOUNDARY: Default Domain Modified Default
+       Boundary Type = WALL
+       Location = BOTTOM SIDE,TOP SIDE
+       BOUNDARY CONDITIONS:
+         MASS AND MOMENTUM:
+           Option = No Slip Wall
+         END
+         WALL ROUGHNESS:
+           Option = Smooth Wall
+         END
+       END
+     END
+     BOUNDARY: Inlet
+       Boundary Type = OPENING
+       Location = IN
+       BOUNDARY CONDITIONS:
+         FLOW DIRECTION:
+           Option = Normal to Boundary Condition
+         END
+         FLOW REGIME:
+           Option = Subsonic
+         END
+         MASS AND MOMENTUM:
+           Option = Opening Pressure and Direction
+           Relative Pressure = 0 [Pa]
+         END
+         TURBULENCE:
+           Option = Medium Intensity and Eddy Viscosity Ratio
+         END
+       END
+     END
+     BOUNDARY: Outlet
+       Boundary Type = OPENING
+       Location = OUT
+       BOUNDARY CONDITIONS:
+         FLOW DIRECTION:
+           Option = Normal to Boundary Condition
+         END
+         FLOW REGIME:
+           Option = Subsonic
+         END
+         MASS AND MOMENTUM:
+           Option = Opening Pressure and Direction
+           Relative Pressure = 0 [Pa]
+         END
+         TURBULENCE:
+           Option = Medium Intensity and Eddy Viscosity Ratio
+         END
+       END
+     END
+     BOUNDARY: Symmetry
+       Boundary Type = SYMMETRY
+       Location = SYM1,SYM2
+     END
+     DOMAIN MODELS:
+       BUOYANCY MODEL:
+         Option = Non Buoyant
+       END
+       DOMAIN MOTION:
+         Option = Stationary
+       END
+       MESH DEFORMATION:
+         Option = None
+       END
+       REFERENCE PRESSURE:
+         Reference Pressure = 1 [atm]
+       END
+     END
+     FLUID DEFINITION: Fluid 1
+       Material = Air at 25 C
+       Option = Material Library
+       MORPHOLOGY:
+         Option = Continuous Fluid
+       END
+     END
+     FLUID MODELS:
+       COMBUSTION MODEL:
+         Option = None
+       END
+       HEAT TRANSFER MODEL:
+         Option = None
+       END
+       THERMAL RADIATION MODEL:
+         Option = None
+       END
+       TURBULENCE MODEL:
+         Model Version = 2007
+         Option = SAS SST
+       END
+       TURBULENT WALL FUNCTIONS:
+         Option = Automatic
+       END
+     END
+     INITIALISATION:
+       Option = Automatic
+       INITIAL CONDITIONS:
+         Velocity Type = Cartesian
+         CARTESIAN VELOCITY COMPONENTS:
+           Option = Automatic with Value
+           U = 0 [m s^-1]
+           V = 0 [m s^-1]
+           W = 0 [m s^-1]
+         END
+         STATIC PRESSURE:
+           Option = Automatic with Value
+           Relative Pressure = 1 [Pa]
+         END
+         TURBULENCE INITIAL CONDITIONS:
+           Option = Medium Intensity and Eddy Viscosity Ratio
+         END
+       END
+     END
+   END
+   DOMAIN: DroneRest
+     Coord Frame = Coord 0
+     Domain Type = Immersed Solid
+     Location = DRONE BODY
+     BOUNDARY: DroneRest Default
+       Boundary Type = WALL
+       Location = Primitive 2D A 2,Primitive 2D AA 2,Primitive 2D \
+         AAA,Primitive 2D AAB,Primitive 2D AAC,Primitive 2D AAD,Primitive 2D \
+         AAE,Primitive 2D AAF,Primitive 2D AAG,Primitive 2D AAH,Primitive 2D \
+         AAI,Primitive 2D AAJ,Primitive 2D AAK,Primitive 2D AAL,Primitive 2D \
+         AAM,Primitive 2D AAN,Primitive 2D AAO,Primitive 2D AAP,Primitive 2D \
+         AAQ,Primitive 2D AAR,Primitive 2D AAS,Primitive 2D AAT,Primitive 2D \
+         AAU,Primitive 2D AAV,Primitive 2D AAW,Primitive 2D AAX,Primitive 2D \
+         AAY,Primitive 2D AAZ,Primitive 2D AB 2,Primitive 2D ABA,Primitive 2D \
+         ABB,Primitive 2D ABC,Primitive 2D ABD,Primitive 2D ABE,Primitive 2D \
+         ABF,Primitive 2D ABG,Primitive 2D ABH,Primitive 2D ABI,Primitive 2D \
+         ABJ,Primitive 2D ABK,Primitive 2D ABL,Primitive 2D ABM,Primitive 2D \
+         ABN,Primitive 2D ABO,Primitive 2D ABP,Primitive 2D ABQ,Primitive 2D \
+         ABR,Primitive 2D ABS,Primitive 2D ABT,Primitive 2D ABU,Primitive 2D \
+         ABV,Primitive 2D ABW,Primitive 2D ABX,Primitive 2D ABY,Primitive 2D \
+         ABZ,Primitive 2D AC 2,Primitive 2D ACA,Primitive 2D ACB,Primitive 2D \
+         ACC,Primitive 2D ACD,Primitive 2D ACE,Primitive 2D ACF,Primitive 2D \
+         ACG,Primitive 2D ACH,Primitive 2D ACI,Primitive 2D ACJ,Primitive 2D \
+         ACK,Primitive 2D ACL,Primitive 2D ACM,Primitive 2D ACN,Primitive 2D \
+         ACO,Primitive 2D ACP,Primitive 2D ACQ,Primitive 2D ACR,Primitive 2D \
+         ACS,Primitive 2D ACT,Primitive 2D ACU,Primitive 2D ACV,Primitive 2D \
+         ACW,Primitive 2D ACX,Primitive 2D ACY,Primitive 2D ACZ,Primitive 2D \
+         AD 2,Primitive 2D ADA,Primitive 2D ADB,Primitive 2D ADC,Primitive 2D \
+         ADD,Primitive 2D ADE,Primitive 2D ADF,Primitive 2D ADG,Primitive 2D \
+         ADH,Primitive 2D ADI,Primitive 2D ADJ,Primitive 2D ADK,Primitive 2D \
+         ADL,Primitive 2D ADM,Primitive 2D ADN,Primitive 2D ADO,Primitive 2D \
+         ADP,Primitive 2D ADQ,Primitive 2D ADR,Primitive 2D ADS,Primitive 2D \
+         ADT,Primitive 2D ADU,Primitive 2D ADV,Primitive 2D ADW,Primitive 2D \
+         ADX,Primitive 2D ADY,Primitive 2D ADZ,Primitive 2D AE 2,Primitive 2D \
+         AEA,Primitive 2D AEB,Primitive 2D AEC,Primitive 2D AED,Primitive 2D \
+         AEE,Primitive 2D AEF,Primitive 2D AEG,Primitive 2D AEH,Primitive 2D \
+         AEI,Primitive 2D AEJ,Primitive 2D AEK,Primitive 2D AEL,Primitive 2D \
+         AEM,Primitive 2D AEN,Primitive 2D AEO,Primitive 2D AEP,Primitive 2D \
+         AEQ,Primitive 2D AER,Primitive 2D AES,Primitive 2D AET,Primitive 2D \
+         AEU,Primitive 2D AEV,Primitive 2D AEW,Primitive 2D AEX,Primitive 2D \
+         AEY,Primitive 2D AEZ,Primitive 2D AF 2,Primitive 2D AFA,Primitive 2D \
+         AFB,Primitive 2D AFC,Primitive 2D AFD,Primitive 2D AFE,Primitive 2D \
+         AFF,Primitive 2D AFG,Primitive 2D AFH,Primitive 2D AFI,Primitive 2D \
+         AFJ,Primitive 2D AFK,Primitive 2D AFL,Primitive 2D AFM,Primitive 2D \
+         AFN,Primitive 2D AFO,Primitive 2D AFP,Primitive 2D AFQ,Primitive 2D \
+         AFR,Primitive 2D AFS,Primitive 2D AFT,Primitive 2D AFU,Primitive 2D \
+         AFV,Primitive 2D AFW,Primitive 2D AFX,Primitive 2D AFY,Primitive 2D \
+         AFZ,Primitive 2D AG 2,Primitive 2D AGA,Primitive 2D AGB,Primitive 2D \
+         AGC,Primitive 2D AGD,Primitive 2D AGE,Primitive 2D AGF,Primitive 2D \
+         AGG,Primitive 2D AGH,Primitive 2D AGI,Primitive 2D AGJ,Primitive 2D \
+         AGK,Primitive 2D AGL,Primitive 2D AGM,Primitive 2D AGN,Primitive 2D \
+         AGO,Primitive 2D AGP,Primitive 2D AGQ,Primitive 2D AGR,Primitive 2D \
+         AGS,Primitive 2D AGT,Primitive 2D AGU,Primitive 2D AGV,Primitive 2D \
+         AGW,Primitive 2D AGX,Primitive 2D AGY,Primitive 2D AGZ,Primitive 2D \
+         AHA,Primitive 2D AHB,Primitive 2D AHC,Primitive 2D AHD,Primitive 2D \
+         AHE,Primitive 2D AHF,Primitive 2D AHG,Primitive 2D AHH,Primitive 2D \
+         AHI,Primitive 2D AHJ,Primitive 2D AHK,Primitive 2D AHL,Primitive 2D \
+         AHM,Primitive 2D AHN,Primitive 2D AHO,Primitive 2D AHP,Primitive 2D \
+         AHQ,Primitive 2D AHR,Primitive 2D AHS,Primitive 2D AHT,Primitive 2D \
+         AHU,Primitive 2D AHV,Primitive 2D AHW,Primitive 2D AHX,Primitive 2D \
+         AHY,Primitive 2D AHZ,Primitive 2D AI 2,Primitive 2D AIA,Primitive 2D \
+         AIB,Primitive 2D AIC,Primitive 2D AID,Primitive 2D AIE,Primitive 2D \
+         AIF,Primitive 2D AIG,Primitive 2D AIH,Primitive 2D AII,Primitive 2D \
+         AIJ,Primitive 2D AIK,Primitive 2D AIL,Primitive 2D AIM,Primitive 2D \
+         AIN,Primitive 2D AIO,Primitive 2D AIP,Primitive 2D AIQ,Primitive 2D \
+         AIR,Primitive 2D AIS,Primitive 2D AIT,Primitive 2D AIU,Primitive 2D \
+         AIV,Primitive 2D AIW,Primitive 2D AIX,Primitive 2D AIY,Primitive 2D \
+         AIZ,Primitive 2D AJ 2,Primitive 2D AJA,Primitive 2D AJB,Primitive 2D \
+         AJC,Primitive 2D AJD,Primitive 2D AJE,Primitive 2D AJF,Primitive 2D \
+         AJG,Primitive 2D AJH,Primitive 2D AJI,Primitive 2D AJJ,Primitive 2D \
+         AJK,Primitive 2D AJL,Primitive 2D AJM,Primitive 2D AJN,Primitive 2D \
+         AJO,Primitive 2D AJP,Primitive 2D AJQ,Primitive 2D AJR,Primitive 2D \
+         AJS,Primitive 2D AJT,Primitive 2D AJU,Primitive 2D AJV,Primitive 2D \
+         AJW,Primitive 2D AJX,Primitive 2D AJY,Primitive 2D AJZ,Primitive 2D \
+         AK 2,Primitive 2D AKA,Primitive 2D AKB,Primitive 2D AKC,Primitive 2D \
+         AKD,Primitive 2D AKE,Primitive 2D AKF,Primitive 2D AKG,Primitive 2D \
+         AKH,Primitive 2D AKI,Primitive 2D AKJ,Primitive 2D AKK,Primitive 2D \
+         AKL,Primitive 2D AKM,Primitive 2D AKN,Primitive 2D AKO,Primitive 2D \
+         AKP,Primitive 2D AKQ,Primitive 2D AKR,Primitive 2D AKS,Primitive 2D \
+         AKT,Primitive 2D AKU,Primitive 2D AKV,Primitive 2D AKW,Primitive 2D \
+         AKX,Primitive 2D AKY,Primitive 2D AKZ,Primitive 2D AL 2,Primitive 2D \
+         ALA,Primitive 2D ALB,Primitive 2D ALC,Primitive 2D ALD,Primitive 2D \
+         ALE,Primitive 2D ALF,Primitive 2D ALG,Primitive 2D ALH,Primitive 2D \
+         ALI,Primitive 2D ALJ,Primitive 2D ALK,Primitive 2D ALL,Primitive 2D \
+         ALM,Primitive 2D ALN,Primitive 2D ALO,Primitive 2D ALP,Primitive 2D \
+         ALQ,Primitive 2D ALR,Primitive 2D ALS,Primitive 2D ALT,Primitive 2D \
+         ALU,Primitive 2D ALV,Primitive 2D ALW,Primitive 2D ALX,Primitive 2D \
+         ALY,Primitive 2D ALZ,Primitive 2D AM 2,Primitive 2D AMA,Primitive 2D \
+         AMB,Primitive 2D AMC,Primitive 2D AMD,Primitive 2D AME,Primitive 2D \
+         AMF,Primitive 2D AMG,Primitive 2D AMH,Primitive 2D AMI,Primitive 2D \
+         AMJ,Primitive 2D AMK,Primitive 2D AML,Primitive 2D AMM,Primitive 2D \
+         AMN,Primitive 2D AN 2,Primitive 2D AO 2,Primitive 2D AOI,Primitive \
+         2D AOJ,Primitive 2D AOK,Primitive 2D AOL,Primitive 2D AOM,Primitive \
+         2D AON,Primitive 2D AP 2,Primitive 2D APR,Primitive 2D APS,Primitive \
+         2D APT,Primitive 2D APU,Primitive 2D APV,Primitive 2D AQ 2,Primitive \
+         2D AR 2,Primitive 2D AS 2,Primitive 2D AT 2,Primitive 2D AU \
+         2,Primitive 2D AV 2,Primitive 2D AW 2,Primitive 2D AX 2,Primitive 2D \
+         AY 2,Primitive 2D AZ 2,Primitive 2D B 2,Primitive 2D BA 2,Primitive \
+         2D BB 2,Primitive 2D BC 2,Primitive 2D BD 2,Primitive 2D BE \
+         2,Primitive 2D BF 2,Primitive 2D BG 2,Primitive 2D BH 2,Primitive 2D \
+         BI 2,Primitive 2D BJ 2,Primitive 2D BK 2,Primitive 2D BL 2,Primitive \
+         2D BM 2,Primitive 2D BN 2,Primitive 2D BO 2,Primitive 2D BP \
+         2,Primitive 2D BQ 2,Primitive 2D BR 2,Primitive 2D BS 2,Primitive 2D \
+         BT 2,Primitive 2D BU 2,Primitive 2D BV 2,Primitive 2D BW 2,Primitive \
+         2D BX 2,Primitive 2D BY 2,Primitive 2D BZ 2,Primitive 2D C \
+         2,Primitive 2D CA 2,Primitive 2D CB 2,Primitive 2D CC 2,Primitive 2D \
+         CD 2,Primitive 2D CE 2,Primitive 2D CF 2,Primitive 2D CG 2,Primitive \
+         2D CH 2,Primitive 2D CI 2,Primitive 2D CJ 2,Primitive 2D CK \
+         2,Primitive 2D CL 2,Primitive 2D CM 2,Primitive 2D CN 2,Primitive 2D \
+         CO 2,Primitive 2D CP 2,Primitive 2D CQ 2,Primitive 2D E 2,Primitive \
+         2D F 2,Primitive 2D G 2,Primitive 2D H 2,Primitive 2D I 2,Primitive \
+         2D J 2,Primitive 2D K 2,Primitive 2D KL,Primitive 2D KM,Primitive 2D \
+         KN,Primitive 2D KO,Primitive 2D KP,Primitive 2D KQ,Primitive 2D \
+         KR,Primitive 2D KS,Primitive 2D KT,Primitive 2D KU,Primitive 2D \
+         KV,Primitive 2D KW,Primitive 2D KX,Primitive 2D KY,Primitive 2D \
+         KZ,Primitive 2D L 2,Primitive 2D LA,Primitive 2D LB,Primitive 2D \
+         LC,Primitive 2D LD,Primitive 2D LE,Primitive 2D LF,Primitive 2D \
+         LG,Primitive 2D LH,Primitive 2D LI,Primitive 2D LJ,Primitive 2D \
+         LK,Primitive 2D LL,Primitive 2D LM,Primitive 2D LN,Primitive 2D \
+         LO,Primitive 2D LP,Primitive 2D LQ,Primitive 2D LR,Primitive 2D \
+         LS,Primitive 2D LT,Primitive 2D LU,Primitive 2D LV,Primitive 2D \
+         LW,Primitive 2D LX,Primitive 2D LY,Primitive 2D LZ,Primitive 2D M \
+         2,Primitive 2D MA,Primitive 2D MB,Primitive 2D MC,Primitive 2D \
+         MD,Primitive 2D ME,Primitive 2D MF,Primitive 2D MG,Primitive 2D \
+         MH,Primitive 2D MI,Primitive 2D MJ,Primitive 2D MK,Primitive 2D \
+         ML,Primitive 2D MM,Primitive 2D MN,Primitive 2D MO,Primitive 2D \
+         MP,Primitive 2D MQ,Primitive 2D MR,Primitive 2D MS,Primitive 2D \
+         MT,Primitive 2D MU,Primitive 2D MV,Primitive 2D MW,Primitive 2D \
+         MX,Primitive 2D MY,Primitive 2D MZ,Primitive 2D N 2,Primitive 2D \
+         NA,Primitive 2D NB,Primitive 2D NC,Primitive 2D ND,Primitive 2D \
+         NE,Primitive 2D NF,Primitive 2D NG,Primitive 2D NH,Primitive 2D \
+         NI,Primitive 2D NJ,Primitive 2D NK,Primitive 2D NL,Primitive 2D \
+         NM,Primitive 2D NN,Primitive 2D NO,Primitive 2D NP,Primitive 2D \
+         NQ,Primitive 2D NR,Primitive 2D NS,Primitive 2D NT,Primitive 2D \
+         NU,Primitive 2D NV,Primitive 2D NW,Primitive 2D NX,Primitive 2D \
+         NY,Primitive 2D NZ,Primitive 2D O 2,Primitive 2D OA,Primitive 2D \
+         OB,Primitive 2D OC,Primitive 2D OD,Primitive 2D OE,Primitive 2D \
+         OF,Primitive 2D OG,Primitive 2D OH,Primitive 2D OI,Primitive 2D \
+         OJ,Primitive 2D OK,Primitive 2D OL,Primitive 2D OM,Primitive 2D \
+         ON,Primitive 2D OO,Primitive 2D OP,Primitive 2D OQ,Primitive 2D \
+         OR,Primitive 2D OS,Primitive 2D OT,Primitive 2D OU,Primitive 2D \
+         OV,Primitive 2D OW,Primitive 2D OX,Primitive 2D OY,Primitive 2D \
+         OZ,Primitive 2D P 2,Primitive 2D PA,Primitive 2D PB,Primitive 2D \
+         PC,Primitive 2D PD,Primitive 2D PE,Primitive 2D PF,Primitive 2D \
+         PG,Primitive 2D PH,Primitive 2D PI,Primitive 2D PJ,Primitive 2D \
+         PK,Primitive 2D PL,Primitive 2D PM,Primitive 2D PN,Primitive 2D \
+         PO,Primitive 2D PP,Primitive 2D PQ,Primitive 2D PR,Primitive 2D \
+         PS,Primitive 2D PT,Primitive 2D PU,Primitive 2D PV,Primitive 2D \
+         PW,Primitive 2D PX,Primitive 2D PY,Primitive 2D PZ,Primitive 2D Q \
+         2,Primitive 2D QA,Primitive 2D QB,Primitive 2D QC,Primitive 2D \
+         QD,Primitive 2D QE,Primitive 2D QF,Primitive 2D QG,Primitive 2D \
+         QH,Primitive 2D QI,Primitive 2D QJ,Primitive 2D QK,Primitive 2D \
+         QL,Primitive 2D QM,Primitive 2D QN,Primitive 2D QO,Primitive 2D \
+         QP,Primitive 2D QQ,Primitive 2D QR,Primitive 2D QS,Primitive 2D \
+         QT,Primitive 2D QU,Primitive 2D QV,Primitive 2D QW,Primitive 2D \
+         QX,Primitive 2D QY,Primitive 2D QZ,Primitive 2D R 2,Primitive 2D \
+         RA,Primitive 2D RB,Primitive 2D RC,Primitive 2D RD,Primitive 2D \
+         RE,Primitive 2D RF,Primitive 2D RG,Primitive 2D RH,Primitive 2D \
+         RI,Primitive 2D RJ,Primitive 2D RK,Primitive 2D RL,Primitive 2D \
+         RM,Primitive 2D RN,Primitive 2D RO,Primitive 2D RP,Primitive 2D \
+         RQ,Primitive 2D RR,Primitive 2D RS,Primitive 2D RT,Primitive 2D \
+         RU,Primitive 2D RV,Primitive 2D RW,Primitive 2D RX,Primitive 2D \
+         RY,Primitive 2D RZ,Primitive 2D S 2,Primitive 2D SA,Primitive 2D \
+         SB,Primitive 2D SC,Primitive 2D SD,Primitive 2D SE,Primitive 2D \
+         SF,Primitive 2D SG,Primitive 2D SH,Primitive 2D SI,Primitive 2D \
+         SJ,Primitive 2D SK,Primitive 2D SL,Primitive 2D SM,Primitive 2D \
+         SN,Primitive 2D SO,Primitive 2D SP,Primitive 2D SQ,Primitive 2D \
+         SR,Primitive 2D SS,Primitive 2D ST,Primitive 2D SU,Primitive 2D \
+         SV,Primitive 2D SW,Primitive 2D SX,Primitive 2D SY,Primitive 2D \
+         SZ,Primitive 2D T 2,Primitive 2D TA,Primitive 2D TB,Primitive 2D \
+         TC,Primitive 2D TD,Primitive 2D TE,Primitive 2D TF,Primitive 2D \
+         TG,Primitive 2D TH,Primitive 2D TI,Primitive 2D TJ,Primitive 2D \
+         TK,Primitive 2D TL,Primitive 2D TM,Primitive 2D TN,Primitive 2D \
+         TO,Primitive 2D TP,Primitive 2D TQ,Primitive 2D TR,Primitive 2D \
+         TS,Primitive 2D TT,Primitive 2D TU,Primitive 2D TV,Primitive 2D \
+         TW,Primitive 2D TX,Primitive 2D TY,Primitive 2D TZ,Primitive 2D U \
+         2,Primitive 2D UA,Primitive 2D UB,Primitive 2D UC,Primitive 2D \
+         UD,Primitive 2D UE,Primitive 2D UF,Primitive 2D UG,Primitive 2D \
+         UH,Primitive 2D UI,Primitive 2D UJ,Primitive 2D UK,Primitive 2D \
+         UL,Primitive 2D UM,Primitive 2D UN,Primitive 2D UO,Primitive 2D \
+         UP,Primitive 2D UQ,Primitive 2D UR,Primitive 2D US,Primitive 2D \
+         UT,Primitive 2D UU,Primitive 2D UV,Primitive 2D UW,Primitive 2D \
+         UX,Primitive 2D UY,Primitive 2D UZ,Primitive 2D V 2,Primitive 2D \
+         VA,Primitive 2D VB,Primitive 2D VC,Primitive 2D VD,Primitive 2D \
+         VE,Primitive 2D VF,Primitive 2D VG,Primitive 2D VH,Primitive 2D \
+         VI,Primitive 2D VJ,Primitive 2D VK,Primitive 2D VL,Primitive 2D \
+         VM,Primitive 2D VN,Primitive 2D VO,Primitive 2D VP,Primitive 2D \
+         VQ,Primitive 2D VR,Primitive 2D VS,Primitive 2D VT,Primitive 2D \
+         VU,Primitive 2D VV,Primitive 2D VW,Primitive 2D VX,Primitive 2D \
+         VY,Primitive 2D VZ,Primitive 2D W 2,Primitive 2D WA,Primitive 2D \
+         WB,Primitive 2D WC,Primitive 2D WD,Primitive 2D WE,Primitive 2D \
+         WF,Primitive 2D WG,Primitive 2D WH,Primitive 2D WI,Primitive 2D \
+         WJ,Primitive 2D WK,Primitive 2D WL,Primitive 2D WM,Primitive 2D \
+         WN,Primitive 2D WO,Primitive 2D WP,Primitive 2D WQ,Primitive 2D \
+         WR,Primitive 2D WS,Primitive 2D WT,Primitive 2D WU,Primitive 2D \
+         WV,Primitive 2D WW,Primitive 2D WX,Primitive 2D WY,Primitive 2D \
+         WZ,Primitive 2D X 2,Primitive 2D XA,Primitive 2D XB,Primitive 2D \
+         XC,Primitive 2D XD,Primitive 2D XE,Primitive 2D XF,Primitive 2D \
+         XG,Primitive 2D XH,Primitive 2D XI,Primitive 2D XJ,Primitive 2D \
+         XK,Primitive 2D XL,Primitive 2D XM,Primitive 2D XN,Primitive 2D \
+         XO,Primitive 2D XP,Primitive 2D XQ,Primitive 2D XR,Primitive 2D \
+         XS,Primitive 2D XT,Primitive 2D XU,Primitive 2D XV,Primitive 2D \
+         XW,Primitive 2D XX,Primitive 2D XY,Primitive 2D XZ,Primitive 2D Y \
+         2,Primitive 2D YA,Primitive 2D YB,Primitive 2D YC,Primitive 2D \
+         YD,Primitive 2D YE,Primitive 2D YF,Primitive 2D YG,Primitive 2D \
+         YH,Primitive 2D YI,Primitive 2D YJ,Primitive 2D YK,Primitive 2D \
+         YL,Primitive 2D YM,Primitive 2D YN,Primitive 2D YO,Primitive 2D \
+         YP,Primitive 2D YQ,Primitive 2D YR,Primitive 2D YS,Primitive 2D \
+         YT,Primitive 2D YU,Primitive 2D YV,Primitive 2D YW,Primitive 2D \
+         YX,Primitive 2D YY,Primitive 2D YZ,Primitive 2D Z 2,Primitive 2D \
+         ZA,Primitive 2D ZB,Primitive 2D ZC,Primitive 2D ZD,Primitive 2D \
+         ZE,Primitive 2D ZF,Primitive 2D ZG,Primitive 2D ZH,Primitive 2D \
+         ZI,Primitive 2D ZJ,Primitive 2D ZK,Primitive 2D ZL,Primitive 2D \
+         ZM,Primitive 2D ZN,Primitive 2D ZO,Primitive 2D ZP,Primitive 2D \
+         ZQ,Primitive 2D ZR,Primitive 2D ZS,Primitive 2D ZT,Primitive 2D \
+         ZU,Primitive 2D ZV,Primitive 2D ZW,Primitive 2D ZX,Primitive 2D \
+         ZY,Primitive 2D ZZ
+     END
+     DOMAIN MODELS:
+       DOMAIN MOTION:
+         Option = Stationary
+       END
+     END
+   END
+   DOMAIN: Rotor1
+     Coord Frame = Coord 0
+     Domain Type = Immersed Solid
+     Location = ROTOR1 BODY
+     BOUNDARY: Rotor1 Default
+       Boundary Type = WALL
+       Location = Primitive 2D AQ,Primitive 2D AR,Primitive 2D AS,Primitive \
+         2D AT,Primitive 2D AU,Primitive 2D AV,Primitive 2D AW,Primitive 2D \
+         AX,Primitive 2D AY,Primitive 2D AZ,Primitive 2D BA,Primitive 2D \
+         BB,Primitive 2D BC,Primitive 2D BD,Primitive 2D BE,Primitive 2D \
+         BF,Primitive 2D BG,Primitive 2D BH,Primitive 2D BI,Primitive 2D \
+         BJ,Primitive 2D BK,Primitive 2D BL,Primitive 2D F
+     END
+     DOMAIN MODELS:
+       DOMAIN MOTION:
+         Angular Velocity = 5000 [rev min^-1]
+         Option = Rotating
+         AXIS DEFINITION:
+           Option = Two Points
+           Rotation Axis From = 0.10459 [m], 0 [m], 0.10459 [m]
+           Rotation Axis To = 0.10459 [m], 1 [m], 0.10459 [m]
+         END
+       END
+     END
+   END
+   DOMAIN: Rotor2
+     Coord Frame = Coord 0
+     Domain Type = Immersed Solid
+     Location = ROTOR2 BODY
+     BOUNDARY: Rotor2 Default
+       Boundary Type = WALL
+       Location = Primitive 2D BW,Primitive 2D BX,Primitive 2D BY,Primitive \
+         2D BZ,Primitive 2D CA,Primitive 2D CB,Primitive 2D CC,Primitive 2D \
+         CD,Primitive 2D CE,Primitive 2D CF,Primitive 2D CG,Primitive 2D \
+         CH,Primitive 2D CI,Primitive 2D CJ,Primitive 2D CK,Primitive 2D \
+         CL,Primitive 2D CM,Primitive 2D CN,Primitive 2D CO,Primitive 2D \
+         CP,Primitive 2D O
+     END
+     DOMAIN MODELS:
+       DOMAIN MOTION:
+         Angular Velocity = -5000 [rev min^-1]
+         Option = Rotating
+         AXIS DEFINITION:
+           Option = Two Points
+           Rotation Axis From = 0.10459 [m], 0 [m], -0.10459 [m]
+           Rotation Axis To = 0.10459 [m], 1 [m], -0.10459 [m]
+         END
+       END
+     END
+   END
+   DOMAIN: Rotor3
+     Coord Frame = Coord 0
+     Domain Type = Immersed Solid
+     Location = ROTOR3 BODY
+     BOUNDARY: Rotor3 Default
+       Boundary Type = WALL
+       Location = Primitive 2D,Primitive 2D CY,Primitive 2D CZ,Primitive 2D \
+         DA,Primitive 2D DB,Primitive 2D DC,Primitive 2D DD,Primitive 2D \
+         DE,Primitive 2D DF,Primitive 2D DG,Primitive 2D DH,Primitive 2D \
+         DI,Primitive 2D DJ,Primitive 2D DK,Primitive 2D DL,Primitive 2D \
+         DM,Primitive 2D DN,Primitive 2D DO,Primitive 2D DP,Primitive 2D \
+         DQ,Primitive 2D DR,Primitive 2D DS,Primitive 2D X
+     END
+     DOMAIN MODELS:
+       DOMAIN MOTION:
+         Angular Velocity = -5000 [rev min^-1]
+         Option = Rotating
+         AXIS DEFINITION:
+           Option = Two Points
+           Rotation Axis From = -0.104591 [m], 0 [m], 0.10459 [m]
+           Rotation Axis To = -0.104591 [m], 1 [m], 0.10459 [m]
+         END
+       END
+     END
+   END
+   DOMAIN: Rotor4
+     Coord Frame = Coord 0
+     Domain Type = Immersed Solid
+     Location = ROTOR4 BODY
+     BOUNDARY: Rotor4 Default
+       Boundary Type = WALL
+       Location = Primitive 2D AG,Primitive 2D EG,Primitive 2D EH,Primitive \
+         2D EI,Primitive 2D EJ,Primitive 2D EK,Primitive 2D EL,Primitive 2D \
+         EM,Primitive 2D EN,Primitive 2D EO,Primitive 2D EP,Primitive 2D \
+         EQ,Primitive 2D ER,Primitive 2D ES,Primitive 2D ET,Primitive 2D \
+         EU,Primitive 2D EV,Primitive 2D EW,Primitive 2D EX,Primitive 2D EY
+     END
+     DOMAIN MODELS:
+       DOMAIN MOTION:
+         Angular Velocity = 5000 [rev min^-1]
+         Option = Rotating
+         AXIS DEFINITION:
+           Option = Two Points
+           Rotation Axis From = -0.10459 [m], 0 [m], -0.10459 [m]
+           Rotation Axis To = -0.10459 [m], 1 [m], -0.10459 [m]
+         END
+       END
+     END
+   END
+   OUTPUT CONTROL:
+     MONITOR OBJECTS:
+       MONITOR BALANCES:
+         Option = Full
+       END
+       MONITOR FORCES:
+         Option = Full
+       END
+       MONITOR PARTICLES:
+         Option = Full
+       END
+       MONITOR RESIDUALS:
+         Option = Full
+       END
+       MONITOR TOTALS:
+         Option = Full
+       END
+     END
+     RESULTS:
+       File Compression Level = Default
+       Option = Standard
+     END
+     TRANSIENT RESULTS: Transient Results 1
+       File Compression Level = Default
+       Include Mesh = No
+       Option = Selected Variables
+       Output Boundary Flows = All
+       Output Variables List = Pressure,Velocity,Total Pressure in Stn \
+         Frame,Vorticity
+       OUTPUT FREQUENCY:
+         Option = Every Timestep
+       END
+     END
+   END
+   SOLVER CONTROL:
+     Turbulence Numerics = First Order
+     ADVECTION SCHEME:
+       Option = High Resolution
+     END
+     CONVERGENCE CONTROL:
+       Maximum Number of Coefficient Loops = 10
+       Minimum Number of Coefficient Loops = 1
+       Timescale Control = Coefficient Loops
+     END
+     CONVERGENCE CRITERIA:
+       Residual Target = 1.E-4
+       Residual Type = RMS
+     END
+     IMMERSED SOLID CONTROL:
+       BOUNDARY MODEL:
+         Option = None
+       END
+     END
+     INTERRUPT CONTROL:
+       Option = Any Interrupt
+       CONVERGENCE CONDITIONS:
+         Option = Default Conditions
+       END
+     END
+     TRANSIENT SCHEME:
+       Option = Second Order Backward Euler
+       TIMESTEP INITIALISATION:
+         Option = Automatic
+       END
+     END
+   END
+ END
+ COMMAND FILE:
+   Results Version = 21.2
+   Version = 15.0
+ END
+ SIMULATION CONTROL:
+   EXECUTION CONTROL:
+     EXECUTABLE SELECTION:
+       Double Precision = No
+       Large Problem = No
+     END
+     INTERPOLATOR STEP CONTROL:
+       Runtime Priority = Standard
+       MEMORY CONTROL:
+         Memory Allocation Factor = 1.0
+       END
+     END
+     PARALLEL HOST LIBRARY:
+       HOST DEFINITION: anas
+         Host Architecture String = winnt-amd64
+         Installation Root = C:\Program Files\ANSYS Inc\v%v\CFX
+       END
+     END
+     PARTITIONER STEP CONTROL:
+       Multidomain Option = Automatic
+       Runtime Priority = Standard
+       MEMORY CONTROL:
+         Memory Allocation Factor = 1.0
+       END
+       PARTITION SMOOTHING:
+         Maximum Partition Smoothing Sweeps = 100
+         Option = Smooth
+       END
+       PARTITIONING TYPE:
+         MeTiS Type = k-way
+         Option = MeTiS
+         Partition Size Rule = Automatic
+       END
+     END
+     RUN DEFINITION:
+       Run Mode = Full
+       Solver Input File = \
+         C:\Users\iazza\OneDrive\Desktop\CFD\1\Drone-CFD-Simulation-ANSYS-CFX-\
+         FetchCFD-5000rpm-SAS_New-Run.def
+       Solver Results File = \
+         C:\Users\iazza\OneDrive\Desktop\CFD\1\Drone-CFD-Simulation-ANSYS-CFX-\
+         FetchCFD-5000rpm-SAS_New-Run_002.res
+     END
+     SOLVER STEP CONTROL:
+       Runtime Priority = Standard
+       MEMORY CONTROL:
+         Memory Allocation Factor = 1.0
+       END
+       PARALLEL ENVIRONMENT:
+         Number of Processes = 1
+         Start Method = Serial
+       END
+     END
+   END
+ END
+ 
+ 
+ +--------------------------------------------------------------------+
+ |                                                                    |
+ |                               Solver                               |
+ |                                                                    |
+ +--------------------------------------------------------------------+
+ 
+
+
+
+ +--------------------------------------------------------------------+
+ |                                                                    |
+ |                       ANSYS(R) CFX(R) Solver                       |
+ |                                                                    |
+ | 2021 R2                                                            |
+ | Build 21.2 2021-05-14T23:10:23.832818                              |
+ | Sat May 15 01:34:33 GMTDT 2021                                     |
+ |                                                                    |
+ |                        Executable Attributes                       |
+ |                                                                    |
+ |           single-64bit-int32-archfort-optimised-std-lcomp          |
+ |                                                                    |
+ | (C) 1996-2021 ANSYS, Inc.                                          |
+ |                                                                    |
+ | All rights reserved. Unauthorized use, distribution or duplication |
+ | is prohibited. This product is subject to U.S. laws governing      |
+ | export and re-export. For full Legal Notice, see documentation.    |
+ +--------------------------------------------------------------------+
+
+
+
+
+ +--------------------------------------------------------------------+
+ |                  Job Information at Start of Run                   |
+ +--------------------------------------------------------------------+
+
+ Run mode:       serial run
+
+ Host computer:  ANAS (PID:17488)
+
+ Job started:    Tue Dec 23 22:33:26 2025
+
+ +--------------------------------------------------------------------+
+ |                        License Information                         |
+ +--------------------------------------------------------------------+
+ 
+ License Cap:    ANSYS CFD Solver
+ License ID:     Anas-iazza-7708-000004
+
+ INFO: Your license enables 4-way parallel execution.
+       For faster simulations, please start the application with the
+       appropriate parallel options.
+
+
+ +--------------------------------------------------------------------+
+ |         Initial Memory Allocation  (Actual usage may vary)         |
+ +--------------------------------------------------------------------+
+
+           | Real       | Integer    | Character | Logical  | Double
+ ----------+------------+------------+-----------+----------+----------
+ Mwords    |     410.38 |     156.10 |      8.90 |     0.12 |     0.61
+ Mbytes    |    1565.48 |     595.47 |      8.49 |     0.46 |     4.64
+ ----------+------------+------------+-----------+----------+----------
+
+
+ +--------------------------------------------------------------------+
+ |            Host Memory Information (Mbytes): Solver                |
+ +--------------------------------------------------------------------+
+ |          Host           |     System     |   Allocated    |   %    |
+ +-------------------------+----------------+----------------+--------+
+ | ANAS                    |     32470.85   |      2174.54   |   6.70 |
+ +-------------------------+----------------+----------------+--------+
